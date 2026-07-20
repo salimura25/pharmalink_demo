@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaLink - Centre de Supervision</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: #f8fafc; }
+        .sidebar { width: 280px; background: #1e293b; color: white; position: fixed; height: 100vh; z-index: 100; border-right: 1px solid #334155; }
+        .main-content { margin-left: 280px; width: calc(100% - 280px); min-height: 100vh; padding: 40px; }
+        .status-badge { @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider; }
+        .card { @apply bg-[#1e293b] rounded-[24px] shadow-xl border border-slate-700/50 overflow-hidden; }
+        .nav-link { @apply flex items-center gap-3 text-slate-400 p-4 hover:bg-slate-800 rounded-2xl transition cursor-pointer; }
+        .nav-link.active { @apply bg-blue-600/20 text-blue-400 font-bold border border-blue-500/20; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Dark theme specific adjustments */
+        input, select, textarea { @apply bg-[#0f172a] border-slate-700 text-white !important; }
+        th { @apply bg-[#1e293b] text-slate-400 !important; }
+        td { @apply border-slate-800 !important; }
+        tr:hover { @apply bg-slate-800/30 !important; }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- SIDEBAR ADMIN -->
+    <aside class="sidebar p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-10 h-10 bg-blue-500 rounded-xl flex items-center justify-center font-black text-xl shadow-lg shadow-blue-500/40 text-white">L</div>
+            <span class="text-xl font-bold tracking-tighter italic text-white">PharmaLink <span class="text-blue-400">HUB</span></span>
+        </div>
+
+        <nav class="space-y-4 flex-1">
+            <div class="text-slate-500 text-[10px] font-black uppercase mb-2 px-4">Supervision Live</div>
+            <div onclick="showPage('dashboard')" id="nav-dashboard" class="nav-link active">📊 Tableau de bord</div>
+            <div onclick="showPage('waitlist')" id="nav-waitlist" class="nav-link">🕒 File d'attente (7)</div>
+            <div onclick="showPage('network')" id="nav-network" class="nav-link">🏥 Réseau Officines</div>
+
+            <div class="text-slate-500 text-[10px] font-black uppercase mt-8 mb-2 px-4">Gestion Médicale</div>
+            <div onclick="showPage('litiges')" id="nav-litiges" class="nav-link">⚠️ Litiges & Ruptures <span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full ml-auto font-black">2</span></div>
+            <div onclick="showPage('patients')" id="nav-patients" class="nav-link">👥 Patients</div>
+        </nav>
+
+        <div class="bg-slate-800/50 p-4 rounded-3xl border border-slate-700/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center font-bold text-white">SR</div>
+                <div>
+                    <p class="font-bold text-xs text-white">Dr. Sarah R.</p>
+                    <p class="text-[10px] text-emerald-400 font-bold uppercase">Superviseur en chef</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content text-slate-200">
+
+        <!-- PAGE 1: DASHBOARD -->
+        <div id="page-dashboard" class="page active">
+            <header class="flex justify-between items-start mb-10">
+                <div>
+                    <h1 class="text-3xl font-black text-white tracking-tight">Tour de Contrôle</h1>
+                    <p class="text-slate-400 font-medium mt-1">Surveillance globale du flux patient-pharmacien.</p>
+                </div>
+                <div class="bg-[#1e293b] px-6 py-3 rounded-full shadow-sm border border-slate-700 flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="text-xs font-black text-slate-300 uppercase tracking-tighter">42 Pharmacies connectées</span>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-4 gap-6 mb-10">
+                <div class="card p-6 border-l-[6px] border-blue-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Commandes / Heure</p>
+                    <h2 class="text-4xl font-black text-white">18</h2>
+                    <p class="text-emerald-400 text-[10px] font-black mt-2 italic">↑ 12% vs hier</p>
+                </div>
+                <div class="card p-6 border-l-[6px] border-amber-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Attente Validation</p>
+                    <h2 class="text-4xl font-black text-amber-400">07</h2>
+                    <p class="text-slate-400 text-[10px] font-bold mt-2">Moyenne: 2.4 min</p>
+                </div>
+                <div class="card p-6 border-l-[6px] border-red-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Alertes Ruptures</p>
+                    <h2 class="text-4xl font-black text-red-400">02</h2>
+                    <p class="text-red-400 text-[10px] font-black mt-2">Action requise urgente</p>
+                </div>
+                <div class="card p-6 border-l-[6px] border-indigo-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Économie Patients</p>
+                    <h2 class="text-4xl font-black text-indigo-400">45k F</h2>
+                    <p class="text-slate-400 text-[10px] font-bold mt-2">Optimisation prix réseau</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-8">
+                <div class="col-span-2 space-y-10">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-200 flex items-center gap-3 mb-6"><span class="opacity-30">🛡️</span> File de Régulation Médicale</h3>
+                        <div class="card">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-800/50 border-b border-slate-700 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                                    <tr><th class="p-6">Heure</th><th>Patient</th><th>Analyse IA (OCR)</th><th>Statut Hub</th><th class="p-6">Actions</th></tr>
+                                </thead>
+                                <tbody class="font-medium text-slate-300">
+                                    <tr class="border-b border-slate-800/50 hover:bg-slate-800/50 transition">
+                                        <td class="p-6 text-slate-500 font-bold">09:42</td>
+                                        <td class="font-black text-slate-200">Moussa Diop</td>
+                                        <td><div class="flex flex-col"><span class="text-blue-400 font-black text-xs">Amoxicilline 500mg</span><span class="text-[9px] text-slate-500 italic">Score confiance IA : 98%</span></div></td>
+                                        <td><span class="text-amber-400 font-black uppercase text-[10px] tracking-tighter italic">À Valider</span></td>
+                                        <td class="p-6 flex gap-2">
+                                            <button class="bg-blue-600 text-white w-8 h-8 rounded-lg flex items-center justify-center shadow-lg">✅</button>
+                                            <button class="bg-slate-700 text-slate-300 w-8 h-8 rounded-lg flex items-center justify-center border border-slate-600">💬</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-10">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-200 flex items-center gap-3 mb-6"><span class="opacity-30">🏥</span> Réseau Officines</h3>
+                        <div class="card p-8 space-y-6">
+                            <div class="flex justify-between items-center"><h4 class="font-black text-slate-200 text-sm">Pharmacie du Plateau</h4><span class="text-[9px] font-black text-emerald-400 uppercase tracking-widest">Ouvert</span></div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width: 98%"></div></div>
+                            <button class="w-full bg-blue-900/30 text-blue-400 py-3 rounded-2xl text-[10px] font-black border border-blue-800/50 hover:bg-blue-600 hover:text-white transition">📊 REGLAGE STOCKS</button>
+                        </div>
+                    </div>
+                    <div class="bg-blue-600 rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden">
+                        <div class="flex items-center gap-4 mb-4 relative z-10"><div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">📲</div><h4 class="font-black text-lg uppercase leading-none">PONT<br>WHATSAPP ACTIF</h4></div>
+                        <p class="text-blue-100 text-xs relative z-10 font-medium">Relais direct avec les groupes fournisseurs Phase 2.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: FILE D'ATTENTE -->
+        <div id="page-waitlist" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">File de Validation Médicale</h1>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="card p-6 flex items-center justify-between border-l-8 border-amber-500">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl font-bold">📄</div>
+                        <div>
+                            <h4 class="font-black text-slate-200 text-lg">Ordonnance #ORD-4410</h4>
+                            <p class="text-sm text-slate-400">Patient: <b class="text-slate-200">Khadim Ndiaye</b> • Reçue il y a 2 min</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-8 py-3 rounded-2xl font-black text-sm shadow-lg hover:bg-blue-500 transition" onclick="showPage('analysis')">Analyser l'ordonnance</button>
+                        <button class="bg-slate-700 text-slate-300 px-6 py-3 rounded-2xl font-black text-sm border border-slate-600">Chat Patient</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: RÉSEAU -->
+        <div id="page-network" class="page">
+            <div class="flex justify-between items-center mb-10">
+                <h1 class="text-3xl font-black text-white">Réseau des Officines</h1>
+                <button class="bg-blue-600 text-white px-6 py-3 rounded-2xl font-black shadow-lg">+ Ajouter une Officine</button>
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="card p-6">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-12 h-12 bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-400 text-xl font-bold border border-blue-800/50">H</div>
+                        <span class="bg-emerald-900/30 text-emerald-400 px-3 py-1 rounded-full text-[10px] font-black uppercase border border-emerald-800/50">Actif</span>
+                    </div>
+                    <h4 class="font-black text-slate-200 text-lg mb-1">Pharmacie du Port</h4>
+                    <p class="text-xs text-slate-500 mb-6">Quartier du Port, Dakar</p>
+                    <div class="pt-4 border-t border-slate-800 flex justify-between">
+                        <span class="text-xs font-bold text-slate-500">Commandes du jour</span>
+                        <span class="text-xs font-black text-blue-400">42</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: LITIGES -->
+        <div id="page-litiges" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">Alertes & Résolution</h1>
+            <div class="space-y-6">
+                <div class="card p-8 bg-red-900/10 border-red-900/30">
+                    <div class="flex gap-6 items-start">
+                        <div class="w-16 h-16 bg-red-900/20 rounded-full flex items-center justify-center text-red-500 text-2xl font-bold animate-pulse border border-red-800/50">!</div>
+                        <div class="flex-1">
+                            <h3 class="text-xl font-black text-white mb-2">Rupture de Stock - Urgence Haute</h3>
+                            <p class="text-slate-400 text-sm mb-6">La <b class="text-slate-200">Pharmacie du Plateau</b> ne peut plus honorer la commande #CMD-827 (Ventoline). Le patient attend.</p>
+                            <div class="flex gap-4">
+                                <button class="bg-red-600 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase shadow-xl hover:bg-red-500 transition" onclick="alert('Re-dispatching automatique vers le réseau...')">Dispatch vers autre Pharmacie</button>
+                                <button class="bg-slate-700 text-slate-200 border border-slate-600 px-6 py-3 rounded-2xl font-black text-xs uppercase shadow-sm">Chat Patient</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: ANALYSE IA -->
+        <div id="page-analysis" class="page">
+            <div class="flex items-center gap-4 mb-8">
+                <button onclick="showPage('waitlist')" class="w-10 h-10 bg-[#1e293b] rounded-xl flex items-center justify-center text-slate-400 shadow-sm border border-slate-700 hover:text-blue-400 transition">←</button>
+                <h1 class="text-3xl font-black text-white">IA Vision (Analyse #ORD-4410)</h1>
+            </div>
+            <div class="grid grid-cols-2 gap-10">
+                <div class="card p-8">
+                    <div class="bg-slate-900 h-96 rounded-3xl flex items-center justify-center text-slate-600 font-bold border-2 border-dashed border-slate-800 uppercase tracking-widest">
+                        [ Photo Ordonnance Patient ]
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <h3 class="text-xl font-black text-slate-200">Validation des champs</h3>
+                    <div class="space-y-4">
+                        <div><label class="text-[10px] font-black uppercase text-slate-500">Médicament Détecté</label><input type="text" value="Doliprane 1000mg" class="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl mt-2 font-bold outline-none focus:ring-2 focus:ring-blue-500 text-white"></div>
+                        <div><label class="text-[10px] font-black uppercase text-slate-500">Posologie</label><input type="text" value="1 comprimé 3 fois par jour" class="w-full bg-[#0f172a] border border-slate-700 p-4 rounded-2xl mt-2 font-bold outline-none focus:ring-2 focus:ring-blue-500 text-white"></div>
+                    </div>
+                    <button class="w-full bg-blue-600 text-white py-5 rounded-3xl font-black text-sm uppercase shadow-xl mt-10 hover:bg-blue-500 transition" onclick="alert('Enregistré dans le dossier patient.')">Confirmer & Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: PATIENTS -->
+        <div id="page-patients" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">Annuaire Patients</h1>
+            <div class="card">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-800/50 text-[10px] font-black uppercase text-slate-400 border-b border-slate-700">
+                        <tr><th class="p-6">Nom</th><th>Téléphone</th><th>Dernière Commande</th><th>Action</th></tr>
+                    </thead>
+                    <tbody class="text-sm font-bold text-slate-300">
+                        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
+                            <td class="p-6 text-slate-200">Moussa Diop</td>
+                            <td>+221 77 123 45 67</td>
+                            <td>Il y a 10 min</td>
+                            <td><button class="text-blue-400 hover:underline">Dossier médical</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function showPage(pageId) {
+            // Cacher toutes les pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Dé-sélectionner tous les onglets
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+            // Afficher la page correspondante
+            const targetPage = document.getElementById('page-' + pageId);
+            const targetNav = document.getElementById('nav-' + pageId);
+
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            if (targetNav) {
+                targetNav.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>

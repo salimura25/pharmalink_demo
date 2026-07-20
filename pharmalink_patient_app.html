@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaLink Patient - Minimalist Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .iphone-frame { width: 375px; height: 812px; background: #000; border-radius: 50px; padding: 10px; box-shadow: 0 40px 100px -20px rgba(0,0,0,0.6); position: relative; border: 3px solid #1e293b; }
+        .dynamic-island { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 110px; height: 32px; background: #000; border-radius: 20px; z-index: 100; }
+        .screen-container { width: 100%; height: 100%; background: #ffffff; border-radius: 40px; overflow: hidden; position: relative; }
+        .page { position: absolute; inset: 0; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; padding-top: 44px; display: flex; flex-direction: column; background: #ffffff; }
+        .page-hidden-right { transform: translateX(100%); opacity: 0; pointer-events: none; }
+        .page-hidden-left { transform: translateX(-100%); opacity: 0; pointer-events: none; }
+        .btn-action { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .btn-action:active { transform: scale(0.96); opacity: 0.9; }
+        .status-bar { height: 44px; padding: 0 32px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; position: absolute; top: 0; width: 100%; z-index: 90; color: #000; }
+        .scan-line { height: 2px; background: #2563eb; position: absolute; width: 100%; top: 0; animation: scan 2.5s infinite ease-in-out; box-shadow: 0 0 20px #2563eb; }
+        @keyframes scan { 0%, 100% { top: 0% } 50% { top: 100% } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="iphone-frame">
+        <div class="dynamic-island"></div>
+        <div class="screen-container">
+            <div class="status-bar"><span id="clock">09:41</span><div class="flex gap-1 items-center">📶🔋</div></div>
+
+            <!-- ECRAN 1: AUTH -->
+            <div id="page-auth" class="page">
+                <div class="flex-1 flex flex-col items-center justify-center p-10 text-center">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-8"><svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.055 0 0112 2.944a11.955 11.055 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg></div>
+                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">PharmaLink</h1>
+                    <p class="text-slate-400 text-sm mt-1 font-medium">L'officine numérique supervisée.</p>
+                    <button onclick="navTo('page-home')" class="mt-24 w-full bg-slate-900 text-white py-4 rounded-2xl font-semibold text-sm btn-action shadow-lg">Connexion Patient</button>
+                </div>
+            </div>
+
+            <!-- ECRAN 2: HOME -->
+            <div id="page-home" class="page page-hidden-right bg-white">
+                <div class="p-6 overflow-y-auto flex-1 no-scrollbar pb-8">
+                    <div class="flex justify-between items-center mb-10 text-slate-900">
+                        <div><p class="text-slate-300 text-[10px] font-bold uppercase mb-1">Dossier #8827</p><h2 class="text-xl font-bold">Moussa Diop</h2></div>
+                        <div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden ring-4 ring-slate-50"><img src="https://i.pravatar.cc/150?u=moussa" alt="avatar"></div>
+                    </div>
+
+                    <!-- RECHERCHE PURE PHARMA -->
+                    <div onclick="navTo('page-search')" class="bg-slate-50 p-4 rounded-2xl flex items-center gap-3 mb-10 cursor-pointer border border-slate-100/50 text-slate-400">
+                        <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <span class="text-sm font-medium">Rechercher un médicament...</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-10 text-white">
+                        <button onclick="navTo('page-history')" class="bg-blue-600 p-6 rounded-[32px] flex flex-col items-start gap-4 shadow-xl shadow-blue-200 btn-action">
+                            <svg class="w-6 h-6 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                            <span class="font-bold text-sm leading-tight text-left">Suivi<br>Commandes</span>
+                        </button>
+                        <button onclick="navTo('page-scan')" class="bg-slate-900 p-6 rounded-[32px] flex flex-col items-start gap-4 shadow-xl shadow-slate-300 btn-action">
+                            <svg class="w-6 h-6 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+                            <span class="font-bold text-sm leading-tight text-left">Scanner<br>Ordonnance</span>
+                        </button>
+                    </div>
+
+                    <h3 class="font-bold text-slate-900 text-[13px] mb-6 px-1 italic text-slate-400 tracking-tighter italic">Liaison Hub Active ✓</h3>
+
+                    <!-- PHARMACIE DE GARDE UNIQUE (ÉPURÉ) -->
+                    <div class="bg-slate-50/50 p-5 rounded-[28px] border border-slate-100 mb-4 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm text-[10px] font-black text-blue-600">0.4km</div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-slate-800 text-[13px]">Pharmacie du Plateau</h4>
+                            <p class="text-[9px] text-emerald-500 font-bold uppercase tracking-widest mt-0.5">● Officine de garde</p>
+                        </div>
+                        <button onclick="navTo('page-chat')" class="text-blue-600">💬</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECRAN: RECHERCHE MÉDICALE -->
+            <div id="page-search" class="page page-hidden-right bg-white">
+                <div class="px-6 py-4 border-b border-slate-50 flex items-center gap-4">
+                    <button onclick="navTo('page-home')" class="text-slate-900 btn-action"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg></button>
+                    <input type="text" id="med-search-input" oninput="filterMeds()" placeholder="Chercher un nom..." class="flex-1 text-base font-semibold text-slate-800 outline-none placeholder:text-slate-200">
+                </div>
+                <div id="med-list" class="flex-1 overflow-y-auto p-6 space-y-8 no-scrollbar">
+                    <!-- Injection Meds Pharma -->
+                </div>
+            </div>
+
+            <!-- ECRAN: HISTORIQUE / COMMANDES -->
+            <div id="page-history" class="page page-hidden-right bg-white">
+                <div class="p-8">
+                    <button onclick="navTo('page-home')" class="text-slate-300 font-black text-xl btn-action mb-10">←</button>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight mb-8">Commandes</h2>
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-blue-500 pl-6 py-1">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="text-[9px] font-bold text-blue-600 uppercase tracking-widest italic">Validation Hub</span>
+                                <span class="text-[9px] text-slate-300">#CMD-992</span>
+                            </div>
+                            <h4 class="font-bold text-slate-800 text-sm mb-4">Doliprane 1000mg</h4>
+                            <button onclick="navTo('page-chat')" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-1">Détails de régulation →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECRAN: SCAN -->
+            <div id="page-scan" class="page page-hidden-right bg-black">
+                <div class="absolute inset-0 opacity-40"><img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=380&h=820" alt="scan bg" class="w-full h-full object-cover"></div>
+                <div class="relative z-10 flex-1 flex flex-col p-10 items-center justify-between">
+                    <button onclick="navTo('page-home')" class="self-start text-white text-xs font-bold opacity-60 btn-action uppercase tracking-widest">✕</button>
+                    <div class="w-full h-80 border border-white/20 rounded-[40px] relative overflow-hidden"><div class="scan-line"></div></div>
+                    <div class="text-center"><p class="text-white font-bold text-[10px] uppercase tracking-widest mb-10 opacity-60">Analyse OCR Hub active</p><button onclick="navTo('page-order')" class="w-20 h-20 bg-white rounded-full p-1.5 shadow-2xl btn-action"><div class="w-full h-full border-2 border-slate-900 rounded-full"></div></button></div>
+                </div>
+            </div>
+
+            <!-- ECRAN: CHAT RÉGULATION -->
+            <div id="page-chat" class="page page-hidden-right bg-white">
+                <div class="p-6 border-b border-slate-50 flex items-center gap-4">
+                    <button onclick="navTo('page-home')" class="text-slate-900 btn-action">←</button>
+                    <span class="font-bold text-slate-900 text-sm tracking-tight italic text-blue-600">Régulateur PharmaLink</span>
+                </div>
+                <div class="flex-1 p-6 space-y-6 overflow-y-auto no-scrollbar">
+                    <div class="bg-slate-50 p-5 rounded-3xl rounded-tl-none max-w-[85%] text-[13px] font-medium text-slate-500 leading-relaxed shadow-sm border border-slate-100">Bonjour Moussa, votre ordonnance a été validée. Nous attendons la confirmation de stock de la Pharmacie du Plateau.</div>
+                </div>
+                <div class="p-6">
+                    <div class="bg-slate-50 rounded-2xl flex items-center px-4 py-1">
+                        <input type="text" placeholder="Répondre au Hub..." class="flex-1 bg-transparent py-4 text-xs outline-none font-medium text-slate-700">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ECRAN: ORDER (CHECKOUT) -->
+            <div id="page-order" class="page page-hidden-right bg-white">
+                <div class="p-8 flex flex-col h-full">
+                    <button onclick="navTo('page-home')" class="self-start text-slate-300 font-black text-xl mb-10 btn-action">←</button>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-10 tracking-tighter">Votre Panier</h2>
+                    <div class="bg-slate-50 p-6 rounded-[32px] border border-slate-100 flex items-center gap-5 mb-auto shadow-sm">
+                        <div class="text-3xl">💊</div>
+                        <div class="flex-1"><h4 class="font-bold text-slate-800 text-sm">Doliprane 1000mg</h4><p class="text-[9px] text-slate-300 font-bold uppercase mt-1 tracking-widest">Validé par Hub ✓</p></div>
+                        <div class="font-bold text-slate-900 text-sm tracking-tighter">2 500 F</div>
+                    </div>
+                    <div class="pt-10 space-y-6">
+                        <div class="flex justify-between items-center px-4 font-bold text-slate-900 text-xl italic"><span>Total</span><span>2 500 F</span></div>
+                        <button onclick="navTo('page-home'); alert('Paiement initié.')" class="w-full bg-blue-600 text-white py-5 rounded-[24px] font-bold text-sm shadow-xl btn-action uppercase tracking-widest">Payer maintenant</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const meds = [
+            { name: "Doliprane 1000mg", type: "Libre accès", price: "2 500 F", icon: "💊" },
+            { name: "Amoxicilline 500mg", type: "Sur Ordonnance", price: "3 800 F", icon: "🧪" },
+            { name: "Sirop Toplexil", type: "Libre accès", price: "3 200 F", icon: "🧴" },
+            { name: "Ventoline Spray", type: "Sur Ordonnance", price: "4 500 F", icon: "💨" },
+            { name: "Spasfon Lyoc", type: "Libre accès", price: "2 100 F", icon: "💊" },
+            { name: "Augmentin", type: "Sur Ordonnance", price: "5 400 F", icon: "🧪" }
+        ];
+
+        function filterMeds() {
+            const query = document.getElementById('med-search-input').value.toLowerCase();
+            const list = document.getElementById('med-list');
+            list.innerHTML = "";
+            meds.filter(m => m.name.toLowerCase().includes(query)).forEach(m => {
+                const item = document.createElement('div');
+                const isP = m.type === "Sur Ordonnance";
+                item.className = "flex items-center gap-6 btn-action";
+                item.innerHTML = `
+                    <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-2xl shadow-sm border border-slate-100">${m.icon}</div>
+                    <div class="flex-1">
+                        <h4 class="font-bold text-slate-800 text-[14px] tracking-tight leading-none">${m.name}</h4>
+                        <p class="text-[9px] font-bold ${isP ? 'text-amber-500' : 'text-emerald-500'} uppercase tracking-widest mt-1.5">${m.type}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-900 text-xs mb-1 tracking-tighter">${m.price}</p>
+                        <button onclick="${isP ? "navTo('page-scan')" : "alert('Ajouté')"}" class="text-[10px] font-black text-blue-600 uppercase tracking-tighter border-b border-blue-50">${isP ? 'Scanner' : 'Ajouter'}</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function navTo(id) {
+            const pages = ['page-auth', 'page-home', 'page-search', 'page-history', 'page-scan', 'page-chat', 'page-order'];
+            const targetIndex = pages.indexOf(id);
+            pages.forEach((p, i) => {
+                const el = document.getElementById(p);
+                if(!el) return;
+                el.classList.remove('page-hidden-right', 'page-hidden-left');
+                if (i < targetIndex) el.classList.add('page-hidden-left');
+                if (i > targetIndex) el.classList.add('page-hidden-right');
+            });
+            if (id === 'page-search') { setTimeout(() => document.getElementById('med-search-input').focus(), 400); filterMeds(); }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+        }
+        setInterval(updateClock, 1000); updateClock();
+    </script>
+</body>
+</html>

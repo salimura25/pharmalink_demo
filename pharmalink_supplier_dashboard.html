@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaLink BIZ - Dashboard Officine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: #f8fafc; }
+        .sidebar { width: 280px; background: #1e293b; color: white; position: fixed; height: 100vh; z-index: 100; border-right: 1px solid #334155; }
+        .main-content { margin-left: 280px; width: calc(100% - 280px); min-height: 100vh; padding: 40px; }
+        .card { @apply bg-[#1e293b] rounded-[24px] shadow-xl border border-slate-700/50 overflow-hidden; }
+        .nav-link { @apply flex items-center gap-3 text-slate-400 p-4 hover:bg-slate-800 rounded-2xl transition cursor-pointer; }
+        .nav-link.active { @apply bg-blue-600/20 text-blue-400 font-bold border border-blue-500/20; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* WhatsApp Simulation Style */
+        .whatsapp-popup { position: fixed; bottom: 30px; right: 30px; background: #25D366; color: white; padding: 16px 24px; border-radius: 24px; display: flex; align-items: center; gap-12; box-shadow: 0 20px 40px rgba(0,0,0,0.4); transform: translateY(150%); transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); z-index: 2000; border: 2px solid rgba(255,255,255,0.2); }
+        .whatsapp-popup.active { transform: translateY(0); }
+        .wa-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse-white 2s infinite; }
+        @keyframes pulse-white { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* Dark theme specific adjustments */
+        input, select, textarea { @apply bg-[#0f172a] border-slate-700 text-white !important; }
+        th { @apply bg-[#1e293b] text-slate-400 !important; }
+        td { @apply border-slate-800 !important; }
+        tr:hover { @apply bg-slate-800/30 !important; }
+    </style>
+</head>
+<body class="flex">
+
+    <!-- SIDEBAR OFFICINE -->
+    <aside class="sidebar p-6 flex flex-col">
+        <div class="flex items-center gap-3 mb-10">
+            <div class="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center font-black text-xl shadow-lg shadow-emerald-500/40 text-white">+</div>
+            <span class="text-xl font-bold tracking-tighter italic text-white">PharmaLink <span class="text-emerald-400">BIZ</span></span>
+        </div>
+
+        <nav class="space-y-4 flex-1">
+            <div class="text-slate-500 text-[10px] font-black uppercase mb-2 px-4">Gestion Quotidienne</div>
+            <div onclick="showPage('dashboard')" id="nav-dashboard" class="nav-link active">📊 Tableau de bord</div>
+            <div onclick="showPage('orders')" id="nav-orders" class="nav-link">📦 Commandes <span class="bg-red-500 text-white text-[10px] px-2 py-0.5 rounded-full ml-auto font-black">3</span></div>
+            <div onclick="showPage('stock')" id="nav-stock" class="nav-link">💊 Inventaire & Stocks</div>
+
+            <div class="text-slate-500 text-[10px] font-black uppercase mt-8 mb-2 px-4">Communication</div>
+            <div onclick="showPage('messages')" id="nav-messages" class="nav-link">💬 Messagerie Hub</div>
+            <div onclick="showPage('settings')" id="nav-settings" class="nav-link">⚙️ Configuration</div>
+        </nav>
+
+        <div class="bg-slate-800/50 p-4 rounded-3xl border border-slate-700/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center font-bold text-white">PH</div>
+                <div>
+                    <p class="font-bold text-xs text-white">Pharmacie Plateau</p>
+                    <p class="text-[10px] text-emerald-400 font-bold uppercase tracking-widest italic">Connecté au Hub</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content text-slate-200">
+
+        <!-- PAGE 1: DASHBOARD -->
+        <div id="page-dashboard" class="page active">
+            <header class="flex justify-between items-start mb-10">
+                <div>
+                    <h1 class="text-3xl font-black text-white tracking-tight">Phase 2 : Liaison Réseau</h1>
+                    <p class="text-slate-400 font-medium mt-1">Réception et traitement des commandes validées par le Hub.</p>
+                </div>
+                <div class="bg-[#1e293b] px-6 py-3 rounded-full shadow-sm border border-slate-700 flex items-center gap-3">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span class="text-xs font-black text-slate-300 uppercase tracking-tighter">Flux Réseau Actif</span>
+                </div>
+            </header>
+
+            <div class="grid grid-cols-3 gap-6 mb-10">
+                <div class="card p-6 border-l-[6px] border-emerald-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Ventes du jour</p>
+                    <h2 class="text-4xl font-black text-white">12 400 F</h2>
+                    <p class="text-emerald-400 text-[10px] font-black mt-2 italic">↑ 5% vs hier</p>
+                </div>
+                <div class="card p-6 border-l-[6px] border-blue-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Commandes à traiter</p>
+                    <h2 class="text-4xl font-black text-blue-400">03</h2>
+                    <p class="text-slate-400 text-[10px] font-bold mt-2">Délai moyen : 12 min</p>
+                </div>
+                <div class="card p-6 border-l-[6px] border-red-500">
+                    <p class="text-slate-400 font-bold text-[10px] uppercase mb-1 tracking-widest">Articles en rupture</p>
+                    <h2 class="text-4xl font-black text-red-400">01</h2>
+                    <p class="text-red-400 text-[10px] font-black mt-2 italic">Action requise Hub</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-8">
+                <div class="col-span-2 space-y-10">
+                    <div>
+                        <h3 class="text-xl font-black text-slate-200 flex items-center gap-3 mb-6"><span class="opacity-30">📦</span> Commandes Prioritaires</h3>
+                        <div class="card">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-800/50 border-b border-slate-700 text-slate-400 text-[10px] font-black uppercase tracking-widest">
+                                    <tr><th class="p-6">Client</th><th>Articles</th><th>Montant</th><th>Action</th></tr>
+                                </thead>
+                                <tbody class="font-medium text-slate-300">
+                                    <tr class="border-b border-slate-800/50 hover:bg-slate-800/50 transition">
+                                        <td class="p-6">
+                                            <div class="flex items-center gap-3">
+                                                <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center font-bold text-blue-400 text-[10px]">MD</div>
+                                                <span class="font-black text-slate-200 text-xs">Moussa Diop</span>
+                                            </div>
+                                        </td>
+                                        <td><span class="text-blue-400 font-black text-xs">Doliprane, Toplexil...</span></td>
+                                        <td class="font-black">5 700 F</td>
+                                        <td class="p-6">
+                                            <button class="bg-blue-600 text-white px-4 py-2 rounded-xl text-[10px] font-black shadow-lg shadow-blue-500/30 hover:bg-blue-500 transition" onclick="simulateWhatsApp('Signal envoyé au groupe Livreurs-Dakar-Plateau ✓')">PRÉPARER ✅</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-10">
+                    <div class="bg-blue-600 rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden group transition-all hover:-translate-y-2">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="flex items-center gap-4 mb-6 relative z-10">
+                            <div class="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center text-xl">📲</div>
+                            <h4 class="font-black text-lg uppercase tracking-tighter leading-none">PONT<br>WHATSAPP</h4>
+                        </div>
+                        <p class="text-blue-100 text-xs leading-relaxed font-medium relative z-10">
+                            Toutes les préparations terminées ici alertent automatiquement le groupe WhatsApp des livreurs régionaux.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: COMMANDES -->
+        <div id="page-orders" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">Gestion des Commandes</h1>
+            <div class="grid grid-cols-1 gap-4">
+                <div class="card p-6 flex items-center justify-between border-l-8 border-blue-500">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center text-2xl">📦</div>
+                        <div>
+                            <h4 class="font-black text-slate-200 text-lg">Commande #CMD-884</h4>
+                            <p class="text-sm text-slate-500">Client: <b>Fatou Sow</b> • Urgent • 5 min</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button class="bg-blue-600 text-white px-8 py-3 rounded-2xl font-black text-sm shadow-lg hover:bg-blue-500 transition">Valider</button>
+                        <button class="bg-red-500/20 text-red-400 px-6 py-3 rounded-2xl font-black text-sm border border-red-500/20 hover:bg-red-500 hover:text-white transition" onclick="alert('Signalement de rupture envoyé au Hub de Supervision.')">Rupture !</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: STOCKS -->
+        <div id="page-stock" class="page">
+            <div class="flex justify-between items-center mb-10">
+                <h1 class="text-3xl font-black text-white">Inventaire & Stocks</h1>
+                <button class="bg-emerald-500 text-white px-6 py-3 rounded-2xl font-black shadow-lg">+ Ajouter Article</button>
+            </div>
+            <div class="card">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-800/50 text-[10px] font-black uppercase text-slate-400 border-b border-slate-700">
+                        <tr><th class="p-6">Produit</th><th>Catégorie</th><th>Quantité</th><th>Prix</th><th>Action</th></tr>
+                    </thead>
+                    <tbody class="text-sm font-bold text-slate-300">
+                        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
+                            <td class="p-6 text-slate-200 italic">Doliprane 1000mg</td>
+                            <td>Analgésiques</td>
+                            <td class="text-emerald-400 font-black text-lg">452</td>
+                            <td>2 500 F</td>
+                            <td><button class="text-blue-400 hover:underline">Modifier</button></td>
+                        </tr>
+                        <tr class="border-b border-slate-800 hover:bg-slate-800/30 transition">
+                            <td class="p-6 text-slate-200 italic">Insuline Novorapid</td>
+                            <td>Diabète</td>
+                            <td class="text-red-400 font-black text-lg">02</td>
+                            <td>12 000 F</td>
+                            <td><button class="text-red-400 hover:underline">Alerte Rupture</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PAGE 4: MESSAGES -->
+        <div id="page-messages" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">Communication Hub</h1>
+            <div class="grid grid-cols-3 gap-6 h-[600px]">
+                <div class="card col-span-1 p-6 space-y-4">
+                    <h3 class="text-xs font-black uppercase text-slate-500 tracking-widest mb-4">Canaux Actifs</h3>
+                    <div class="bg-blue-600/20 p-4 rounded-2xl border border-blue-500/20 flex items-center gap-3 cursor-pointer">
+                        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold">L</div>
+                        <div><p class="font-black text-xs">Hub PharmaLink</p><p class="text-[9px] text-blue-400">Tapez pour répondre...</p></div>
+                    </div>
+                </div>
+                <div class="card col-span-2 flex flex-col p-8">
+                    <div class="flex-1 space-y-6 overflow-y-auto">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold">H</div>
+                            <div class="bg-slate-800 p-4 rounded-3xl rounded-tl-none text-sm font-medium max-w-[80%]">Bonjour Pharmacie Plateau, le patient Moussa Diop arrive avec une ordonnance validée par nos soins. Avez-vous le Toplexil ?</div>
+                        </div>
+                        <div class="flex items-start gap-4 justify-end">
+                            <div class="bg-blue-600 p-4 rounded-3xl rounded-tr-none text-sm font-black max-w-[80%] text-white shadow-lg">Bonjour Hub. Oui, stock confirmé. Nous lançons la préparation.</div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex gap-4">
+                        <input type="text" placeholder="Répondre au superviseur..." class="flex-1 bg-[#0f172a] border border-slate-700 p-4 rounded-2xl outline-none focus:ring-2 focus:ring-blue-500">
+                        <button class="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-blue-500/30">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: CONFIG -->
+        <div id="page-settings" class="page">
+            <h1 class="text-3xl font-black text-white mb-8">Configuration Officine</h1>
+            <div class="grid grid-cols-2 gap-10">
+                <div class="space-y-6">
+                    <h3 class="text-xl font-black text-slate-200">Profil de l'Officine</h3>
+                    <div class="space-y-4">
+                        <div><label class="text-[10px] font-black uppercase text-slate-500">Nom de l'établissement</label><input type="text" value="Pharmacie du Plateau" class="w-full mt-2 p-4 rounded-2xl font-bold border border-slate-700 outline-none"></div>
+                        <div><label class="text-[10px] font-black uppercase text-slate-500">Localisation</label><input type="text" value="Rue 12, Dakar Plateau" class="w-full mt-2 p-4 rounded-2xl font-bold border border-slate-700 outline-none"></div>
+                    </div>
+                </div>
+                <div class="card p-10 flex flex-col items-center justify-center border-dashed border-2 border-slate-700 bg-transparent">
+                     <p class="text-slate-500 font-bold mb-4">Statut actuel sur le réseau</p>
+                     <span class="text-emerald-400 font-black text-2xl uppercase tracking-tighter mb-8 animate-pulse">● Officine Ouverte</span>
+                     <button class="bg-red-600 text-white px-10 py-4 rounded-3xl font-black text-xs uppercase shadow-xl shadow-red-600/30">Mettre Hors-Ligne</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- WHATSAPP SIMULATION POPUP -->
+    <div id="wa-popup" class="whatsapp-popup">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-xl">📩</div>
+            <div class="flex flex-col">
+                <span class="text-[10px] font-black uppercase tracking-tighter opacity-80">WhatsApp Business API</span>
+                <span id="wa-msg" class="text-sm font-bold leading-tight">Commande #882 transmise aux livreurs.</span>
+            </div>
+        </div>
+        <div class="wa-dot"></div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Cacher toutes les pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            // Dé-sélectionner tous les onglets
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+            // Afficher la page correspondante
+            const targetPage = document.getElementById('page-' + pageId);
+            const targetNav = document.getElementById('nav-' + pageId);
+
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            if (targetNav) {
+                targetNav.classList.add('active');
+            }
+        }
+
+        function simulateWhatsApp(message) {
+            const popup = document.getElementById('wa-popup');
+            const msgEl = document.getElementById('wa-msg');
+            if (message) msgEl.innerText = message;
+
+            popup.classList.add('active');
+            setTimeout(() => {
+                popup.classList.remove('active');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
